@@ -94,6 +94,11 @@ section{padding:44px 0 40px}
 #nails .sec-head .count{color:#e3c98a}
 #dress{background:#e9e1f0}
 #gear{background:#e7e2d6}
+.card.bought{box-shadow:none;background:#f1ede3}
+.card.bought .media{opacity:.6;filter:grayscale(.6)}
+.card.bought .price{text-decoration:line-through;text-decoration-thickness:1.5px}
+.got{position:absolute;top:10px;right:10px;z-index:2;background:var(--ok-bg);color:#14532d;font:600 12.5px "IBM Plex Mono",monospace;padding:2px 8px;border:1.5px solid #14532d}
+.gotnote{flex:1 1 auto;text-align:center;font:600 14px "IBM Plex Mono",monospace;color:#14532d;background:var(--ok-bg);padding:11px 12px;border:1.5px dashed #14532d}
 #wild{background:var(--paper)}
 #do{background:#f3e7c6}
 #cut{background:#1c1a16;color:#ece7de}
@@ -222,8 +227,9 @@ function card(it){
     ? `<img class="main" src="${imgs[0].d}" data-full="${imgs[0].full}" alt="${esc(it.brand+' '+it.name)}" loading="lazy">
       ${imgs.length>1?`<div class="thumbs">${imgs.map((im,i)=>`<img src="${im.t}" data-disp="${im.d}" data-full="${im.full}" class="${i?'':'on'}" alt="" loading="lazy">`).join('')}</div>`:''}`
     : `<div class="noimg">${it.art==='reel'?REEL:''}<span>${esc(it.tile||it.name)}</span></div>`;
-  return `<article class="card" data-id="${it.id}" data-price="${it.price??''}">
-    <span class="rank">#${it.rank}</span>
+  const got = BOUGHT.includes(it.id);
+  return `<article class="card${got?' bought':''}" data-id="${it.id}" data-price="${it.price??''}" data-got="${got?1:''}">
+    <span class="rank">#${it.rank}</span>${got?`<span class="got">✓ Bought</span>`:''}
     <div class="media">${media}</div>
     <div class="body">
       <div class="shop">${it.brand===it.via?esc(it.brand):esc(it.brand)+' · '+esc(it.via)}</div>
@@ -232,10 +238,10 @@ function card(it){
       <div class="chips">${chips}</div>
       <p class="note">${esc((COPY.notes||{})[it.id]||'')}</p>
       ${it.rating?`<div class="rating">${esc(it.rating)}</div>`:''}
-      <div class="actions">
+      <div class="actions">${got?`<span class="gotnote">Already bought</span>`:`
         <a class="buy" href="${it.url}" target="_blank" rel="noopener">${esc(it.cta||('Buy at '+(host.length>16?it.via:host)))} ↗</a>
         ${it.also?`<a class="buy alt" href="${it.also.url}" target="_blank" rel="noopener">${esc(it.also.label)} ↗</a>`:''}
-        ${it.price!=null?`<button class="add" type="button" aria-pressed="false">+ Shortlist</button>`:''}
+        ${it.price!=null?`<button class="add" type="button" aria-pressed="false">+ Shortlist</button>`:''}`}
       </div>
     </div>
   </article>`;
@@ -269,7 +275,7 @@ function render(){
       <div><b>${esc(it.short||it.name)}</b><span>${it.priceLabel?esc(it.priceLabel):money(it.price)}</span></div></a>`).join('');
 
   $('#filters').insertAdjacentHTML('beforeend', TIERS.map(([k,l,f])=>{
-    const n = ITEMS.filter(i=>k==='all'||(i.price!=null&&f(i.price))).length;
+    const n = ITEMS.filter(i=>k==='all'||(!BOUGHT.includes(i.id)&&i.price!=null&&f(i.price))).length;
     return n ? `<button class="fchip" type="button" data-tier="${k}" aria-pressed="${k==='all'}">${l} · ${n}</button>` : '';
   }).join(''));
 }
@@ -282,7 +288,7 @@ function applyTier(k){
     const s = document.getElementById(sec); let n = 0;
     s.querySelectorAll('.card').forEach(c=>{
       const p = c.dataset.price===''?null:+c.dataset.price;
-      const show = k==='all' || (p!=null && f(p)); c.hidden = !show; if (show) n++;
+      const show = k==='all' || (c.dataset.got!=='1' && p!=null && f(p)); c.hidden = !show; if (show) n++;
     });
     $('[data-count]',s).textContent = n + (n===1?' pick':' picks');
     $('.empty',s).hidden = n>0;
