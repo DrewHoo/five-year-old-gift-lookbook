@@ -10,15 +10,16 @@
 // Fifth pass, same day: Drew's own shortlist was checked against the page; six cards went on for the five things missing.
 // Sixth pass, same day: the tape dispensers, the sticker maker, the music box kit and the Yoto card case came off.
 // Seventh pass, next day: the Yoto cards came off and Ranger Rick Jr. is stamped bought.
+// Eighth pass, same day: six more cards are stamped bought; the felt mask left the top three for the weighted dog.
 const SH = p => `https://cdn.shopify.com/s/files/${p}`;
 const WM = p => `https://i5.walmartimages.com/${p}`;
 const ET = p => `https://i.etsystatic.com/${p}`;
 const LK = id => `https://img.lakeshorelearning.com/is/image/OCProduction/${id}`;
 const BK = isbn => `https://images-us.bookshop.org/ingram/${isbn}.jpg`;
 
-const TOP = ['makedo-discover','vmprojector','mask-felt'];
+const TOP = ['makedo-discover','vmprojector','weightedlab'];
 // Already bought: the page stamps these, greys them out and leaves them out of the price filters.
-const BOUGHT = ['rangerrick'];
+const BOUGHT = ['rangerrick','journey','dark','nino','mask-felt','watch','binoculars'];
 
 // sec: build | proj | cozy | sets | lucha | face | nails | dress | gear | wild | do
 // age = the maker's or seller's age label · sup = where a grown-up needs to be nearby
