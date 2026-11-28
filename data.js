@@ -11,36 +11,37 @@
 // Sixth pass, same day: the tape dispensers, the sticker maker, the music box kit and the Yoto card case came off.
 // Seventh pass, next day: the Yoto cards came off and Ranger Rick Jr. is stamped bought.
 // Eighth pass, same day: six more cards are stamped bought; the felt mask left the top three for the weighted dog.
+// Ninth pass, same day: the Makedo Explore kit and the Lakeshore tape center are stamped bought, the Discover kit came off, and the paint sticks took its top-three place.
 const SH = p => `https://cdn.shopify.com/s/files/${p}`;
 const WM = p => `https://i5.walmartimages.com/${p}`;
 const ET = p => `https://i.etsystatic.com/${p}`;
 const LK = id => `https://img.lakeshorelearning.com/is/image/OCProduction/${id}`;
 const BK = isbn => `https://images-us.bookshop.org/ingram/${isbn}.jpg`;
 
-const TOP = ['makedo-discover','vmprojector','weightedlab'];
+const TOP = ['kwikstix','vmprojector','weightedlab'];
 // Already bought: the page stamps these, greys them out and leaves them out of the price filters.
-const BOUGHT = ['rangerrick','journey','dark','nino','mask-felt','watch','binoculars'];
+const BOUGHT = ['makedo-explore','tapecenter','rangerrick','journey','dark','nino','mask-felt','watch','binoculars'];
 
 // sec: build | proj | cozy | sets | lucha | face | nails | dress | gear | wild | do
 // age = the maker's or seller's age label · sup = where a grown-up needs to be nearby
 const ITEMS = [
  // ---------- tape he can run himself ----------
  // ---------- cardboard and labels ----------
- {id:'makedo-discover', sec:'build', rank:1, brand:'Makedo', name:'Discover Kit', short:'Makedo Discover',
-  variant:'126 pieces · cardboard construction',
-  url:'https://www.make.do/products/makedo-discover', via:'Makedo', price:39.99, priceNote:'was $50', age:'Ages 5+',
-  specs:['2 Safe-Saws','Scru-Driver + Fold-Roller','120 reusable screws','Free shipping offered'],
-  flags:['Small screws','Bring your own boxes'], rating:'',
-  imgs:[SH('1/0857/2946/files/Makedo_A0126_Discover_Front_wSpill_NAPPA-Award-2026_top-left-larger-3.jpg'),
-        SH('1/0857/2946/files/Makedo_A0126_Discover_PDP_2_What-Do-I-Get_x2048_8b8d51b3-b08e-4f40-9a70-a7cfd714ab38.jpg'),
-        SH('1/0857/2946/files/Makedo_Common_PDP_Cut-Fold-Connect_x2048_40b3bb21-2324-4c76-9f40-ce91dc5edb42.jpg')]},
- {id:'makedo-explore', sec:'build', rank:2, brand:'Makedo', name:'Explore Kit', short:'Makedo Explore',
-  variant:'50 pieces · the smaller way in',
+ {id:'makedo-explore', sec:'build', rank:1, brand:'Makedo', name:'Explore Kit', short:'Makedo Explore',
+  variant:'50 pieces',
   url:'https://www.make.do/products/makedo-explore', via:'Makedo', price:19.99, age:'Ages 5+',
   specs:['1 Safe-Saw','1 Scru-Driver','48 reusable screws'], flags:['Small screws'], rating:'',
   imgs:[SH('1/0857/2946/files/Makedo_A050_LS_EXPLORE_front_spill_PDP.jpg'),
         SH('1/0857/2946/files/Makedo_A0050_Explore_PDP_2_What-Do-I-Get_x2048_9ed3087f-c070-4542-9b0b-a0a6f18c6339.jpg'),
         SH('1/0857/2946/files/Makedo_A0050_Explore_PDP_3_Cut-Connect_x2048_9b080fb8-e806-41ef-b080-e6d6c961ffff.jpg')]},
+ {id:'tapecenter', sec:'build', rank:2, brand:'Lakeshore', name:'Super-Safe 1/2" Craft Tape Center', short:'Tape center',
+  variant:'Wooden 8-roll station · 8 colors of tape included',
+  url:'https://www.lakeshorelearning.com/products/arts-crafts/glue-tape-adhesives/super-safe-1-2-craft-tape-center/p/LM927/', via:'Lakeshore Learning',
+  price:69.99, age:'Ages 3–11',
+  specs:['Plastic cutting edge','No-slip rubber feet','7½" wide','Refill 8-pack is $34.99'],
+  flags:['Runs its own ½"-wide tape, not the masking tape he has now'], rating:'5.0★ (13) at Lakeshore',
+  also:{label:'Refill tape', url:'https://www.lakeshorelearning.com/products/arts-crafts/glue-tape-adhesives/1-2-craft-tape-pack/p/SD748/'},
+  imgs:[LK('lm927'), LK('sd748')]},
  {id:'colorations', sec:'build', rank:3, brand:'Colorations', name:'Craft Tape Super Pack', short:'20 rolls of craft tape',
   variant:'20 rolls · ½" × 32 ft each',
   url:'https://www.walmart.com/ip/107595274', via:'Walmart', price:31.69,
